@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simon Shi</title>
+<meta name="description" content="Simon Shi：AI 应用、数据科学、Agent 工作流。作品、工作方式和学习路径。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#works" data-i18n="skip">跳到作品</a>
+
+<header class="top">
+  <a class="brand" href="#">SIMON<b>/</b>SHI</a>
+  <nav aria-label="Sections">
+    <a href="#now" data-i18n="nav.now">正在做</a>
+    <a href="#works" data-i18n="nav.works">作品</a>
+    <a href="#method" data-i18n="nav.method">工作方式</a>
+    <a href="#path" data-i18n="nav.path">路径</a>
+  </nav>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">
+    <span data-lang="zh">中文</span><span data-lang="en">EN</span>
+  </button>
+</header>
+
+<main>
+  <section class="hero">
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <p class="who" data-i18n="hero.who">Simon Shi // AI 应用 + 数据科学</p>
+      <h1 class="glitch" id="h1" data-i18n="hero.h1">我给 AI 代理写规格，再验收它们交回来的每一个数字。</h1>
+
+      <figure class="pipe cut" aria-labelledby="pipe-title">
+        <figcaption id="pipe-title"></figcaption>
+        <div class="track">
+          <div class="rail"><b id="fill"></b><i id="token"></i></div>
+          <ol id="stations"></ol>
+        </div>
+        <p class="log"><span id="log" aria-live="polite"></span><i class="caret" aria-hidden="true"></i></p>
+        <dl class="stats" id="stats"></dl>
+      </figure>
+
+      <p class="cta">
+        <a class="btn solid" href="#works" data-i18n="hero.cta1">看作品</a>
+        <a class="btn" href="https://github.com/simonshi-stu" data-i18n="hero.cta2">GitHub 主页</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="now">
+    <h2 data-i18n="now.h">正在做</h2>
+    <div id="now-list" class="now-list"></div>
+  </section>
+
+  <section id="works">
+    <h2 data-i18n="works.h">作品</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="work-list" class="work-list"></div>
+  </section>
+
+  <section id="method">
+    <h2 data-i18n="method.h">工作方式</h2>
+    <p class="sub" data-i18n="method.sub">代理写得快，我把时间花在规格和验收上。三条规矩：</p>
+    <div id="rules" class="rules"></div>
+  </section>
+
+  <section id="path">
+    <h2 data-i18n="path.h">学习路径</h2>
+    <div class="path-scroll"><ol id="path-list" class="path"></ol></div>
+    <p id="path-detail" class="path-detail cut" aria-live="polite"></p>
+  </section>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheet-name"></dialog>
+
+<footer>
+  <p><span data-i18n="foot.note">手写的 HTML、CSS 和 JavaScript，没有用框架。</span>
+  <a href="https://github.com/simonshi-stu">github.com/simonshi-stu</a></p>
+</footer>
+
+<script src="data/projects.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

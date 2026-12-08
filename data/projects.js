@@ -1,0 +1,349 @@
+// 全站唯一的数据来源。每个字段写成 { zh, en }。
+// 加项目：在 PROJECTS 里加一条；改进行中的事：改 NOW。
+// 没有公开代码的项目写 private: true。
+
+window.STAGES = [
+  { id: "spec", zh: "写规格", en: "Spec" },
+  { id: "run", zh: "代理执行", en: "Agents run" },
+  { id: "check", zh: "脚本自检", en: "Self-check" },
+  { id: "review", zh: "人工验收", en: "Review" },
+  { id: "ship", zh: "发布", en: "Ship" }
+];
+
+// 首屏流水线：华为 AI 机考知识卡这一个项目真实走过的五步
+window.PIPELINE_RUN = {
+  project: { zh: "AI 学习站：机考知识卡", en: "AI study site: exam knowledge cards" },
+  steps: [
+    {
+      zh: "在 AGENTS.md 和验收标准里写清每张知识卡要有什么：逻辑、图解、延伸问题、常见错误说法。",
+      en: "AGENTS.md and an acceptance standard define what every card must contain: reasoning, a diagram, follow-up questions, common wrong claims."
+    },
+    {
+      zh: "DeepSeek 按规格一场接一场整理，共 32 场、639 道选择题，进度写进 progress.md。",
+      en: "DeepSeek works through 32 exam sessions and 639 multiple-choice questions, logging progress as it goes."
+    },
+    {
+      zh: "node tools/check.js --require all：0 错误，11 警告（都是单卡题量超过 12）。",
+      en: "node tools/check.js --require all: 0 errors, 11 warnings (all for cards holding more than 12 questions)."
+    },
+    {
+      zh: "独立做题，核对公式、手算和图。三轮验收，第三轮修了 36 处公式问题。",
+      en: "Questions re-solved independently; formulas, hand calculations and figures checked. Three review rounds; the third fixed 36 formula issues."
+    },
+    {
+      zh: "build → verify → deploy，2026-12-09 上线。",
+      en: "build → verify → deploy. Live since 2026-12-09."
+    }
+  ]
+};
+
+window.NOW = [
+  {
+    name: { zh: "AI 应用双项目", en: "Two AI applications" },
+    what: {
+      zh: "财报问答 RAG 和 Text-to-SQL Agent，共用一套底层代码，配 74 关闯关课程。",
+      en: "A financial-report RAG and a Text-to-SQL agent on one shared core, with a 74-level course around them."
+    },
+    stage: 1,
+    next: { zh: "按里程碑逐个交付，每个里程碑跑一次 verify", en: "Deliver milestone by milestone, running verify at each one" }
+  },
+  {
+    name: { zh: "AI 学习站扩栏目", en: "AI study site, next section" },
+    what: {
+      zh: "知识卡已上线，接下来把 AI 应用课程并进同一个站。",
+      en: "Knowledge cards are live. Next, the AI application course moves into the same site."
+    },
+    stage: 4,
+    next: { zh: "新增“AI 应用”栏目", en: "Add the “AI applications” section" }
+  },
+  {
+    name: { zh: "Model Council", en: "Model Council" },
+    what: {
+      zh: "让多个模型对同一个问题分别作答、互相评议，再汇总结论。",
+      en: "Several models answer the same question, critique each other, and the results are merged."
+    },
+    stage: 1,
+    next: { zh: "代码未公开", en: "Code not public" }
+  }
+];
+
+window.TYPES = {
+  ai: { zh: "AI 应用", en: "AI apps" },
+  learn: { zh: "学习站", en: "Learning sites" },
+  system: { zh: "后端系统", en: "Backend" },
+  research: { zh: "研究", en: "Research" },
+  data: { zh: "数据", en: "Data" }
+};
+
+window.STATUS = {
+  live: { zh: "已上线", en: "Live" },
+  building: { zh: "开发中", en: "In progress" },
+  research: { zh: "研究中", en: "Research" },
+  done: { zh: "已完成", en: "Done" }
+};
+
+window.PROJECTS = [
+  {
+    id: "ai-study",
+    name: { zh: "AI 学习站", en: "AI Study" },
+    type: "learn", status: "live", workflow: true,
+    demo: "https://simonshi-stu.github.io/ai-study/",
+    repo: "https://github.com/simonshi-stu/ai-study",
+    one: {
+      zh: "把 639 道 AI 机考选择题整理成带图的知识卡。",
+      en: "639 AI exam questions turned into illustrated knowledge cards."
+    },
+    skills: { zh: ["机器学习基础", "多代理分工", "验收标准"], en: ["ML fundamentals", "Agent division of labour", "Acceptance criteria"] },
+    problem: { zh: "题库只给答案，而且答案不一定对。", en: "The question bank gives only answers, and they are not always right." },
+    method: { zh: "一个模型按规格整理，另一个模型和我抽检验收，脚本先拦格式问题。", en: "One model drafts to a spec, another model and I review samples, and a script catches format problems first." },
+    result: { zh: "32 场、639 题，自检 0 错误。", en: "32 sessions, 639 questions, 0 errors in the self-check." },
+    limit: { zh: "验收是抽检，没有逐题人工核对。", en: "Review is by sampling, not every question was checked by hand." }
+  },
+  {
+    id: "database-learning-lab",
+    name: { zh: "数据库学习实验室", en: "Database Learning Lab" },
+    type: "learn", status: "live", workflow: true,
+    demo: "https://simonshi-stu.github.io/database-learning-lab/",
+    repo: "https://github.com/simonshi-stu/database-learning-lab",
+    one: {
+      zh: "45 关交互课程，从零学 SQL、事务、并发和索引。",
+      en: "A 45-level interactive course on SQL, transactions, concurrency and indexes."
+    },
+    skills: { zh: ["SQL", "事务与并发", "PostgreSQL"], en: ["SQL", "Transactions and concurrency", "PostgreSQL"] },
+    problem: { zh: "数据库教程多讲语法，少有能动手验证的实验。", en: "Most database tutorials teach syntax and offer few experiments you can run." },
+    method: { zh: "每关配真实 PostgreSQL 实验，用销售库存和酒店预订做实战。", en: "Each level has a real PostgreSQL experiment, with sales-inventory and hotel-booking case studies." },
+    result: { zh: "45 关，另有 C++ 数据库内核选修。", en: "45 levels, plus an optional C++ database-internals track." },
+    limit: { zh: "面向入门，不覆盖分布式数据库。", en: "Aimed at beginners; distributed databases are out of scope." }
+  },
+  {
+    id: "leetcode-hot100-visual-guide",
+    name: { zh: "算法图解 Hot 100", en: "Algorithms, Illustrated" },
+    type: "learn", status: "live", workflow: true,
+    demo: "https://simonshi-stu.github.io/leetcode-hot100-visual-guide/",
+    repo: "https://github.com/simonshi-stu/leetcode-hot100-visual-guide",
+    one: {
+      zh: "88 道 LeetCode Hot 100 的中文可视化题解，可以一步一步播放。",
+      en: "Step-through visual walkthroughs for 88 LeetCode Hot 100 problems, in Chinese."
+    },
+    skills: { zh: ["算法", "React / TypeScript", "交互图解"], en: ["Algorithms", "React / TypeScript", "Interactive diagrams"] },
+    problem: { zh: "文字题解看得懂，自己写不出来。", en: "Written solutions make sense until you try to write one yourself." },
+    method: { zh: "每题画出每一步的状态，支持上一步、下一步、播放和调速。", en: "Every problem shows its state at each step, with back, forward, play and speed controls." },
+    result: { zh: "88 题、18 类图示、866 个状态帧。", en: "88 problems, 18 diagram types, 866 state frames." },
+    limit: { zh: "只有 Python3 代码。", en: "Python 3 solutions only." }
+  },
+  {
+    id: "ai-apps",
+    name: { zh: "财报问答 RAG + SQL Agent", en: "FinRAG + SQL Agent" },
+    type: "ai", status: "building", workflow: true, private: true,
+    one: {
+      zh: "对年报提问并给出页码出处；用自然语言查数据库，出错自己改。",
+      en: "Ask questions of annual reports with page citations; query a database in plain language, with self-repair."
+    },
+    skills: { zh: ["检索与重排序", "工具调用", "评测设计"], en: ["Retrieval and reranking", "Tool calling", "Evaluation design"] },
+    problem: { zh: "想真正写一遍 RAG 和 Agent，并且拿得出经得起追问的指标。", en: "To build RAG and an agent by hand, with metrics that survive follow-up questions." },
+    method: { zh: "用 FinanceBench 和 BIRD mini-dev 公开题集；调参集和报告集分开；模型调用全部缓存。", en: "Public FinanceBench and BIRD mini-dev sets; tuning and reporting splits kept apart; every model call cached." },
+    result: { zh: "开发中，指标还没出。", en: "In progress. No metrics to report yet." },
+    limit: { zh: "调用现成模型接口，不训练模型。", en: "Uses hosted model APIs; no model training." }
+  },
+  {
+    id: "llm-user-simulation-agent",
+    name: { zh: "LLM 用户模拟与独立评测", en: "LLM User Simulation + Independent Evaluation" },
+    type: "research", status: "research", workflow: false,
+    repo: "https://github.com/simonshi-stu/llm-user-simulation-agent",
+    one: {
+      zh: "根据用户更早的历史，模拟他对一件新商品的评分和评论。",
+      en: "Simulates a user's rating and review of a new item from their earlier history."
+    },
+    skills: { zh: ["时间切分", "评测泄漏", "消融实验"], en: ["Time-based splits", "Evaluation leakage", "Ablations"] },
+    problem: { zh: "模拟结果很容易偷看到未来的数据，或者自己给自己打分。", en: "Simulations easily peek at future data, or end up grading themselves." },
+    method: { zh: "只读切点之前的历史；生成和评测拆成两个独立仓库。", en: "Only history before the cutoff is readable; generation and evaluation live in two separate repos." },
+    result: { zh: "Amazon 乐器数据上完成了按时间切点的基线重建。", en: "A time-cutoff baseline rebuilt on Amazon Musical Instruments data." },
+    limit: { zh: "本地模型训练和完整评测还在进行，不声称已完成。", en: "Local model training and full evaluation are still under way." }
+  },
+  {
+    id: "openchamber-application-hud",
+    name: { zh: "OpenChamber Application HUD", en: "OpenChamber Application HUD" },
+    type: "ai", status: "done", workflow: true,
+    demo: "https://simonshi-stu.github.io/openchamber-application-hud/",
+    repo: "https://github.com/simonshi-stu/openchamber-application-hud",
+    one: {
+      zh: "一个 Windows 悬浮面板，控制本地的任务队列，并把消息转给已有的代理会话。",
+      en: "A Windows heads-up panel that controls a local task queue and relays messages to existing agent sessions."
+    },
+    skills: { zh: ["本地服务", "队列与状态机", "扩展开发"], en: ["Local services", "Queues and state machines", "Extension development"] },
+    problem: { zh: "代理在后台跑，人不知道它排到哪了，也插不上话。", en: "Agents run in the background; you cannot see the queue or step in." },
+    method: { zh: "独立面板显示进度，支持开始、暂停、恢复和调整优先级。", en: "A standalone panel shows progress and supports start, pause, resume and reprioritise." },
+    result: { zh: "面板和会话桥接可用。", en: "The panel and the session bridge work." },
+    limit: { zh: "不代登录、不代点最终提交；真实网站上的完整流程未验证。", en: "No logging in or final submission on your behalf; end-to-end use on real sites is unverified." }
+  },
+  {
+    id: "commerce-ledger",
+    name: { zh: "Commerce Ledger", en: "Commerce Ledger" },
+    type: "system", status: "done", workflow: false,
+    repo: "https://github.com/simonshi-stu/commerce-ledger",
+    one: {
+      zh: "商品、库存和订单的后端，重点是事务一致性和备份恢复。",
+      en: "A product, inventory and order backend focused on transactional consistency and recovery."
+    },
+    skills: { zh: ["FastAPI", "事务一致性", "备份恢复"], en: ["FastAPI", "Transactional consistency", "Backup and restore"] },
+    problem: { zh: "下单、取消、重试同时发生时，库存和流水要对得上。", en: "When orders, cancellations and retries collide, stock and ledger must still agree." },
+    method: { zh: "订单和流水逐项核对；恢复前检查数据库结构是否完整。", en: "Orders and ledger entries reconciled line by line; schema checked before any restore." },
+    result: { zh: "181 项 SQLite 测试通过，配中文教程。", en: "181 SQLite tests passing, with tutorials in Chinese." },
+    limit: { zh: "PostgreSQL 还没实测。", en: "Not yet tested on PostgreSQL." }
+  },
+  {
+    id: "hotel-reservation-lab",
+    name: { zh: "酒店分房实验台", en: "Hotel Reservation Lab" },
+    type: "system", status: "done", workflow: false,
+    repo: "https://github.com/simonshi-stu/hotel-reservation-lab",
+    one: {
+      zh: "用合成数据比较三种分房策略，演示幂等重试和故障回滚。",
+      en: "Compares three room-allocation strategies on synthetic data, with idempotent retries and fault rollback."
+    },
+    skills: { zh: ["并发预订", "幂等", "SQLite 恢复"], en: ["Concurrent booking", "Idempotency", "SQLite recovery"] },
+    problem: { zh: "请求结果不确定时，重试可能造出重复订单。", en: "When a request's outcome is unknown, a retry can create a duplicate booking." },
+    method: { zh: "保留原请求键核实结果；三种策略各用独立库存对比。", en: "The original request key is kept to verify the outcome; each strategy runs on its own inventory." },
+    result: { zh: "本机可运行的交互演示，不需要第三方包。", en: "An interactive local demo with no third-party packages." },
+    limit: { zh: "只用于学习，不连接真实酒店库存。", en: "For learning only; not connected to real hotel inventory." }
+  },
+  {
+    id: "neetcode-gpt",
+    name: { zh: "从零写 GPT", en: "GPT from Scratch" },
+    type: "ai", status: "done", workflow: false,
+    repo: "https://github.com/simonshi-stu/neetcode-gpt",
+    one: {
+      zh: "从梯度下降一路写到能训练、能生成的 GPT。",
+      en: "From gradient descent up to a GPT that trains and generates text."
+    },
+    skills: { zh: ["PyTorch", "注意力机制", "分词器"], en: ["PyTorch", "Attention", "Tokenizers"] },
+    problem: { zh: "会调用模型，但说不清里面每一层在做什么。", en: "Calling a model is easy; explaining each layer inside it is not." },
+    method: { zh: "跟着 NeetCode 机器学习课逐题实现，再拼成一个完整项目。", en: "Each part implemented through the NeetCode ML course, then assembled into one project." },
+    result: { zh: "包含 BPE 分词、多头注意力、KV-Cache 和分组查询注意力。", en: "Includes a BPE tokenizer, multi-head attention, KV-cache and grouped-query attention." },
+    limit: { zh: "课程规模的小模型。", en: "A small, course-scale model." }
+  },
+  {
+    id: "ecommerce-agent",
+    name: { zh: "个人商家内容助手", en: "Merchant Content Assistant" },
+    type: "ai", status: "done", workflow: true,
+    repo: "https://github.com/simonshi-stu/E-commerce-Content-and-Operations-Assistant-Agent-for-Individual-Merchants",
+    one: {
+      zh: "为个人商家生成多平台宣发文案，带规则校验和人工复核。",
+      en: "Drafts multi-platform listing copy for solo merchants, with rule checks and human review."
+    },
+    skills: { zh: ["结构化提示词", "规则校验", "Node.js"], en: ["Structured prompts", "Rule validation", "Node.js"] },
+    problem: { zh: "同一件商品要给每个平台各写一版，还不能违规。", en: "One product needs a different version per platform, and none may break the rules." },
+    method: { zh: "提示词结构化，生成后先过规则，再交给人看。", en: "Structured prompts; output passes rule checks before a person sees it." },
+    result: { zh: "可运行的原型。", en: "A working prototype." },
+    limit: { zh: "视频部分只产出策划稿，不生成视频。", en: "The video part produces plans only, not video." }
+  },
+  {
+    id: "tradeops-agent",
+    name: { zh: "TradeOps Agent", en: "TradeOps Agent" },
+    type: "ai", status: "building", workflow: true, private: true,
+    one: {
+      zh: "LangGraph + MCP + RAG 的代理骨架，带评测工具。",
+      en: "An agent scaffold on LangGraph, MCP and RAG, with an evaluation harness."
+    },
+    skills: { zh: ["LangGraph", "MCP", "评测工具"], en: ["LangGraph", "MCP", "Evaluation harness"] }
+  },
+  {
+    id: "model-council",
+    name: { zh: "Model Council", en: "Model Council" },
+    type: "ai", status: "building", workflow: true, private: true,
+    one: {
+      zh: "多个模型分别作答、互相评议的架构，带 OpenChamber 扩展。",
+      en: "A multi-model deliberation architecture, with an OpenChamber extension."
+    },
+    skills: { zh: ["多模型协作", "扩展开发"], en: ["Multi-model collaboration", "Extension development"] }
+  },
+  {
+    id: "university-retention",
+    name: { zh: "UIUC 课程数据看板", en: "UIUC Course Data Dashboard" },
+    type: "data", status: "done", workflow: false,
+    repo: "https://github.com/simonshi-stu/University-Assistant-Retention",
+    one: {
+      zh: "可复现的课程数据分析：选课需求、退课比例和按时间留出的预测。",
+      en: "Reproducible course-data analysis: enrolment demand, withdrawal rates and time-held-out forecasts."
+    },
+    skills: { zh: ["时间留出评估", "数据质量报告", "可复现分析"], en: ["Time-based holdout", "Data-quality reports", "Reproducible analysis"] },
+    problem: { zh: "课程数据口径不一，随机划分会高估预测效果。", en: "Course data is inconsistent, and random splits overstate forecast quality." },
+    method: { zh: "按时间留出评估，并把数据质量问题单独成报告。", en: "Evaluation holds out by time, and data-quality issues get their own report." },
+    result: { zh: "一个带限制说明的分析看板。", en: "An analysis dashboard that states its own limitations." },
+    limit: { zh: "退课只能用代理指标近似。", en: "Withdrawals are approximated with a proxy measure." }
+  },
+  {
+    id: "geology",
+    name: { zh: "测井岩性分类复现", en: "Well-Log Lithology Reproduction" },
+    type: "research", status: "done", workflow: false, private: true,
+    one: {
+      zh: "在公开测井数据上复现岩性分类，带可重跑的基准脚本。",
+      en: "Reproduces lithology classification on public well-log data, with a rerunnable benchmark."
+    },
+    skills: { zh: ["分组划分", "类别不平衡", "基线比较"], en: ["Grouped splits", "Class imbalance", "Baseline comparison"] }
+  },
+  {
+    id: "nyc-taxi-lakehouse",
+    name: { zh: "纽约出租车数据湖仓", en: "NYC Taxi Lakehouse" },
+    type: "data", status: "done", workflow: false, private: true,
+    one: {
+      zh: "纽约黄色出租车公开数据的湖仓和夜间运营分析。",
+      en: "A lakehouse over public NYC yellow-taxi data, with night-operations analysis."
+    },
+    skills: { zh: ["数据湖仓", "运营分析"], en: ["Lakehouse", "Operations analytics"] }
+  },
+  {
+    id: "disney-planner",
+    name: { zh: "迪士尼双园区行程数据", en: "Disney Two-Park Itinerary Data" },
+    type: "data", status: "building", workflow: true, private: true,
+    one: {
+      zh: "采集加州迪士尼排队数据，统一项目身份，出数据质量报告。",
+      en: "Collects California Disney queue data, maps attractions to one identity, and reports data quality."
+    },
+    skills: { zh: ["数据采集", "身份映射", "数据质量"], en: ["Data collection", "Identity mapping", "Data quality"] }
+  }
+];
+
+window.RULES = [
+  {
+    h: { zh: "生成的一方不给自己打分", en: "Whoever generates does not grade" },
+    p: {
+      zh: "用户模拟项目里，生成和评测是两个独立仓库。知识卡项目里，执行和验收是两个不同的模型。",
+      en: "In the user-simulation work, generation and evaluation are separate repos. For the knowledge cards, drafting and review use different models."
+    }
+  },
+  {
+    h: { zh: "调参和报数用两份题", en: "Tune on one set, report on another" },
+    p: {
+      zh: "评测题分成两份，在一份上调参数，在另一份上报最终数字。",
+      en: "Evaluation questions are split in two: one for tuning, the other for the final numbers."
+    }
+  },
+  {
+    h: { zh: "每次交接写三件事", en: "Every handoff states three things" },
+    p: {
+      zh: "做完了什么、没做什么、哪些没验证。所以这里每个作品都有“边界”一栏。",
+      en: "What is done, what is not, and what is unverified. That is why every project here has a “limits” line."
+    }
+  }
+];
+
+window.PATH = [
+  { when: "2020 – 2024", tag: "UIUC", zh: "UIUC，数学与计算机、统计。", en: "UIUC: Mathematics & Computer Science, and Statistics." },
+  { when: "2025 – 2026", tag: "UCLA", zh: "UCLA，数据科学。", en: "UCLA: Data Science." },
+  { when: "2026-08", tag: "ELIZA", zh: "写第一批代理：ELIZA 和一个旅行助手。", en: "First agents: ELIZA and a travel assistant.", link: "https://github.com/simonshi-stu/Simple_ELIZA" },
+  { when: "2026-09", tag: "GPT", zh: "从零写 GPT，弄清模型里面每一层。", en: "GPT from scratch, to understand every layer inside.", ref: "neetcode-gpt" },
+  { when: "2026-10", tag: "SIM", zh: "用户模拟研究：学会防评测泄漏，把生成和评测分开。", en: "User-simulation research: guarding against evaluation leakage, splitting generation from evaluation.", ref: "llm-user-simulation-agent" },
+  { when: "2026-11", tag: "DB", zh: "补后端：事务、幂等、恢复。学完做成了数据库实验室和算法图解两个站。", en: "Backend fundamentals: transactions, idempotency, recovery. Turned into the database lab and the algorithm guide.", ref: "database-learning-lab" },
+  { when: "2026-12", tag: "RAG", zh: "AI 学习站上线；开始亲手写 RAG 和 SQL Agent。", en: "AI study site goes live; building RAG and a SQL agent by hand.", ref: "ai-apps" }
+];
+
+// 有真实截图的项目（node tools/shots.mjs 重新抓取）
+window.SHOTS = ["ai-study", "database-learning-lab", "leetcode-hot100-visual-guide", "openchamber-application-hud"];
+
+// 首屏流水线下面的四个计数
+window.RUN_STATS = [
+  { n: 32, zh: "场机考", en: "exam sessions" },
+  { n: 639, zh: "道题", en: "questions" },
+  { n: 137, zh: "张知识卡", en: "cards" },
+  { n: 0, zh: "自检错误", en: "check errors" }
+];
