@@ -224,8 +224,7 @@ window.PROJECTS = [
   {
     id: "ecommerce-agent",
     name: { zh: "个人商家内容助手", en: "Merchant Content Assistant" },
-    type: "ai", status: "done", workflow: true,
-    repo: "https://github.com/simonshi-stu/E-commerce-Content-and-Operations-Assistant-Agent-for-Individual-Merchants",
+    type: "ai", status: "done", workflow: true, private: true,
     one: {
       zh: "为个人商家生成多平台宣发文案，带规则校验和人工复核。",
       en: "Drafts multi-platform listing copy for solo merchants, with rule checks and human review."
