@@ -9,7 +9,7 @@ const require = createRequire("E:/Projects/playwright-kit/package.json");
 const { chromium } = require("playwright");
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const sites = ["ai-study", "database-learning-lab", "leetcode-hot100-visual-guide", "openchamber-application-hud"];
+const sites = ["huawei-ai-exam-notes", "database-learning-lab", "leetcode-hot100-visual-guide", "openchamber-application-hud"];
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });

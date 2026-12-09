@@ -84,14 +84,14 @@ window.STATUS = {
 
 window.PROJECTS = [
   {
-    id: "ai-study",
-    name: { zh: "AI 学习站", en: "AI Study" },
+    id: "huawei-ai-exam-notes",
+    name: { zh: "华为 AI 机考知识卡", en: "Huawei AI Exam Notes" },
     type: "learn", status: "live", workflow: true,
-    demo: "https://simonshi-stu.github.io/ai-study/",
-    repo: "https://github.com/simonshi-stu/ai-study",
+    demo: "https://simonshi-stu.github.io/huawei-ai-exam-notes/",
+    repo: "https://github.com/simonshi-stu/huawei-ai-exam-notes",
     one: {
-      zh: "把 639 道 AI 机考选择题整理成带图的知识卡。",
-      en: "639 AI exam questions turned into illustrated knowledge cards."
+      zh: "把 639 道华为 AI 机考选择题整理成 137 张带图知识卡，可在线刷题、复习错题。",
+      en: "639 Huawei AI exam questions turned into 137 illustrated knowledge cards, with an online quiz and review queue."
     },
     skills: { zh: ["机器学习基础", "多代理分工", "验收标准"], en: ["ML fundamentals", "Agent division of labour", "Acceptance criteria"] },
     problem: { zh: "题库只给答案，而且答案不一定对。", en: "The question bank gives only answers, and they are not always right." },
@@ -337,7 +337,7 @@ window.PATH = [
 ];
 
 // 有真实截图的项目（node tools/shots.mjs 重新抓取）
-window.SHOTS = ["ai-study", "database-learning-lab", "leetcode-hot100-visual-guide", "openchamber-application-hud"];
+window.SHOTS = ["huawei-ai-exam-notes", "database-learning-lab", "leetcode-hot100-visual-guide", "openchamber-application-hud"];
 
 // 首屏流水线下面的四个计数
 window.RUN_STATS = [
