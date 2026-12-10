@@ -271,6 +271,21 @@ window.PROJECTS = [
     limit: { zh: "退课只能用代理指标近似。", en: "Withdrawals are approximated with a proxy measure." }
   },
   {
+    id: "order-refund-lakehouse",
+    name: { zh: "订单与退款数据湖", en: "Order & Refund Lakehouse" },
+    type: "data", status: "done", workflow: true,
+    repo: "https://github.com/simonshi-stu/order-refund-lakehouse",
+    one: {
+      zh: "把订单、退款和酒店事件从原始文件加工成可对账的日报，能在本机完整复跑。",
+      en: "Turns order, refund and hotel events from raw files into reconcilable daily reports, fully reproducible on a laptop."
+    },
+    skills: { zh: ["DuckDB", "Parquet 分区", "幂等去重", "原子发布与回滚"], en: ["DuckDB", "Parquet partitions", "Idempotent dedup", "Atomic publish and rollback"] },
+    problem: { zh: "重复投递、迟到的退款和跨时区时间，都会让日报悄悄算错。", en: "Duplicate deliveries, late refunds and cross-timezone timestamps all quietly corrupt a daily report." },
+    method: { zh: "按事件 ID 去重，按发生日记账；先写暂存版本，质量检查通过才切换。", en: "Dedup by event ID, book by event date; write to staging and switch only after quality checks pass." },
+    result: { zh: "19 项验收里 17 项通过、0 项失败；按订单号去重的错误做法会被验收抓出来。CI 覆盖 Linux 和 Windows。", en: "17 of 19 acceptance checks pass with none failing; the wrong order-ID dedup is caught by the checks. CI on Linux and Windows." },
+    limit: { zh: "Kafka、Spark、S3 没有实测；真实 PostgreSQL outbox 需另配。", en: "Kafka, Spark and S3 untested; the real PostgreSQL outbox needs separate setup." }
+  },
+  {
     id: "geology",
     name: { zh: "测井岩性分类复现", en: "Well-Log Lithology Reproduction" },
     type: "research", status: "done", workflow: false, private: true,
