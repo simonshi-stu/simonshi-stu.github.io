@@ -188,7 +188,7 @@ window.PROJECTS = [
     skills: { zh: ["FastAPI", "事务一致性", "备份恢复"], en: ["FastAPI", "Transactional consistency", "Backup and restore"] },
     problem: { zh: "下单、取消、重试同时发生时，库存和流水要对得上。", en: "When orders, cancellations and retries collide, stock and ledger must still agree." },
     method: { zh: "订单和流水逐项核对；恢复前检查数据库结构是否完整。", en: "Orders and ledger entries reconciled line by line; schema checked before any restore." },
-    result: { zh: "181 项 SQLite 测试通过，配中文教程。", en: "181 SQLite tests passing, with tutorials in Chinese." },
+    result: { zh: "190 项 SQLite 测试通过，配中文教程。", en: "190 SQLite tests passing, with tutorials in Chinese." },
     limit: { zh: "PostgreSQL 还没实测。", en: "Not yet tested on PostgreSQL." }
   },
   {
