@@ -182,29 +182,47 @@ window.PROJECTS = [
     type: "system", status: "done", workflow: false,
     repo: "https://github.com/simonshi-stu/commerce-ledger",
     one: {
-      zh: "商品、库存和订单的后端，重点是事务一致性和备份恢复。",
-      en: "A product, inventory and order backend focused on transactional consistency and recovery."
+      zh: "商品、库存和订单的后端，处理秒杀限购、支付回调、部分退款和高并发重试。",
+      en: "A product, inventory and order backend that handles flash-sale limits, payment webhooks, partial refunds and retry storms."
     },
-    skills: { zh: ["FastAPI", "事务一致性", "备份恢复"], en: ["FastAPI", "Transactional consistency", "Backup and restore"] },
-    problem: { zh: "下单、取消、重试同时发生时，库存和流水要对得上。", en: "When orders, cancellations and retries collide, stock and ledger must still agree." },
-    method: { zh: "订单和流水逐项核对；恢复前检查数据库结构是否完整。", en: "Orders and ledger entries reconciled line by line; schema checked before any restore." },
-    result: { zh: "190 项 SQLite 测试通过，配中文教程。", en: "190 SQLite tests passing, with tutorials in Chinese." },
-    limit: { zh: "PostgreSQL 还没实测。", en: "Not yet tested on PostgreSQL." }
+    skills: { zh: ["FastAPI", "事务与幂等", "Outbox", "限流"], en: ["FastAPI", "Transactions and idempotency", "Outbox", "Rate limiting"] },
+    problem: {
+      zh: "秒杀时同一个人反复下单，支付回调重复、乱序或迟到，退款调用超时，下游重复收到事件：库存、金额和流水都不能错。",
+      en: "During a flash sale one customer submits again and again; payment callbacks repeat, arrive out of order or late; refund calls time out; downstream sees events twice. Stock, money and ledger must still agree."
+    },
+    method: {
+      zh: "限购计数用条件更新；回调验签并按状态判断；退款先记“处理中”、在事务外调支付方，超时不算失败；事件随业务同一事务写入 outbox，下游去重；令牌桶限流，过载返回 503 并要求同键重试。",
+      en: "Purchase limits use conditional updates; webhooks are signed and judged against order state; refunds are recorded as pending and the provider is called outside the transaction, so a timeout is not a failure; events go into an outbox in the same transaction and are deduplicated downstream; a token bucket and a write bulkhead return 429/503 with Retry-After."
+    },
+    result: {
+      zh: "222 项测试通过；压测里秒杀、重试风暴和回调风暴都没有超卖、重复扣款或重复退款，CI 每次都跑。",
+      en: "222 tests passing; in the load test, flash-sale, retry-storm and webhook-storm runs show no overselling, double charges or double refunds. CI runs it on every push."
+    },
+    limit: { zh: "支付方是模拟的；数据库是 SQLite，PostgreSQL 还没实测。", en: "The payment provider is simulated; the database is SQLite, not yet tested on PostgreSQL." }
   },
   {
     id: "hotel-reservation-lab",
-    name: { zh: "酒店分房实验台", en: "Hotel Reservation Lab" },
+    name: { zh: "酒店预订后端", en: "Hotel Reservation Lab" },
     type: "system", status: "done", workflow: false,
     repo: "https://github.com/simonshi-stu/hotel-reservation-lab",
     one: {
-      zh: "用合成数据比较三种分房策略，演示幂等重试和故障回滚。",
-      en: "Compares three room-allocation strategies on synthetic data, with idempotent retries and fault rollback."
+      zh: "酒店分房与预订后端：改期、取消费、no-show、OTA 渠道消息，几个服务进程共用一个数据库也不重复订房。",
+      en: "A hotel allocation and booking backend: date changes, cancellation fees, no-shows and OTA channel messages, with several server processes sharing one database and never double-booking."
     },
-    skills: { zh: ["并发预订", "幂等", "SQLite 恢复"], en: ["Concurrent booking", "Idempotency", "SQLite recovery"] },
-    problem: { zh: "请求结果不确定时，重试可能造出重复订单。", en: "When a request's outcome is unknown, a retry can create a duplicate booking." },
-    method: { zh: "保留原请求键核实结果；三种策略各用独立库存对比。", en: "The original request key is kept to verify the outcome; each strategy runs on its own inventory." },
-    result: { zh: "本机可运行的交互演示，不需要第三方包。", en: "An interactive local demo with no third-party packages." },
-    limit: { zh: "只用于学习，不连接真实酒店库存。", en: "For learning only; not connected to real hotel inventory." }
+    skills: { zh: ["并发预订", "Idempotency-Key", "乱序消息", "多进程压测"], en: ["Concurrent booking", "Idempotency-Key", "Out-of-order messages", "Multi-process load test"] },
+    problem: {
+      zh: "改期时新日期没房，原来的房不能丢；OTA 消息重复、乱序到达；负载均衡把同一个请求的重试发到不同进程，进程内的锁不起作用。",
+      en: "A date change must not lose the original room when the new dates are full; OTA messages repeat and arrive out of order; a load balancer sends retries of one request to different processes, where an in-process lock protects nothing."
+    },
+    method: {
+      zh: "改期在一个事务里先退后订，失败整体回滚；渠道消息按版本号处理，先到的修改返回 425 等重发；幂等键在数据库里加租约，处理中返回 409，订单号由键推出。",
+      en: "A date change releases and rebooks in one transaction and rolls back on failure; channel messages are applied by revision, and an early modify gets 425 until redelivered; idempotency keys are leased in the database, return 409 while in progress, and the booking ID is derived from the key."
+    },
+    result: {
+      zh: "3 个进程压测：300 人抢 38 间房正好订满 38 间；同一个请求发 300 次只生成 1 单；442 条乱序渠道消息全部收敛到最新版本；147 项测试通过。",
+      en: "Three-process load test: 300 guests for 38 rooms book exactly 38; one request sent 300 times creates one booking; 442 shuffled channel messages all converge to the latest revision. 147 tests passing."
+    },
+    limit: { zh: "合成数据，费用规则和渠道消息格式是模拟的；SQLite 只有一个写者，尾部延迟到秒级。", en: "Synthetic data; fee rules and the channel message format are simulated. SQLite allows one writer, so tail latency reaches seconds." }
   },
   {
     id: "neetcode-gpt",
