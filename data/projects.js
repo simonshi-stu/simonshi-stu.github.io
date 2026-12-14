@@ -164,12 +164,12 @@ window.PROJECTS = [
       en: "The database opens read-only and SQL passes a guard plus an authorizer; restocks and refunds go to a separate drafts store, and approval only changes draft status; suspicious instructions in tool results are flagged as data; the evidence list under each answer is generated from the actual calls."
     },
     result: {
-      zh: "59 道评测题，标准答案由独立 SQL 算出：DeepSeek 首轮 51/59，调整提示词后 58/59，业务库前后哈希不变；125 项测试，CI 覆盖 Linux 和 Windows；附 Web 界面和实录动图。",
-      en: "59 eval questions with gold answers from independent SQL: DeepSeek scored 51/59, then 58/59 after prompt fixes, with the business database hash unchanged; 125 tests, CI on Linux and Windows; web UI with a recorded demo."
+      zh: "标准答案由独立 SQL 算出。DeepSeek 在没见过的 25 道留出题上 24/25（题目先提交再跑，只跑一次）；59 道开发题 51/59，改提示词后 58/59；业务库前后哈希不变。126 项测试，CI 覆盖 Linux 和 Windows；附 Web 界面和实录动图。",
+      en: "Gold answers come from independent SQL. DeepSeek scored 24/25 on an unseen holdout set (committed first, run once); on the 59 development questions, 51/59, then 58/59 after prompt fixes. The business database hash never changed. 126 tests, CI on Linux and Windows; web UI with a recorded demo."
     },
     limit: {
-      zh: "58/59 是在同一题集上调过提示词的开发集成绩；数据是合成的；Web 没有登录，只适合本机使用。",
-      en: "58/59 is a dev-set score, since the prompt was tuned on the same questions; the data is synthetic; the web UI has no login and is for local use only."
+      zh: "留出集只有 25 题、只跑了一次；数据是合成的；Web 没有登录，只适合本机使用。",
+      en: "The holdout set has only 25 questions and was run once; the data is synthetic; the web UI has no login and is for local use only."
     }
   },
   {
