@@ -146,6 +146,33 @@ window.PROJECTS = [
     limit: { zh: "调用现成模型接口，不训练模型。", en: "Uses hosted model APIs; no model training." }
   },
   {
+    id: "order-ops-agent",
+    name: { zh: "订单运营助手 Agent", en: "Order Ops Agent" },
+    type: "ai", status: "done", workflow: false,
+    repo: "https://github.com/simonshi-stu/order-ops-agent",
+    one: {
+      zh: "用中文问网店数据（“订单 1042 为什么还没发货？”），DeepSeek 通过工具调用查库作答，写操作只生成待审批草稿。",
+      en: "Ask a small shop's data questions in plain language (“why hasn't order 1042 shipped?”); DeepSeek answers through tool calls, and any write becomes a draft awaiting approval."
+    },
+    skills: { zh: ["工具调用", "Agent 评测", "提示词注入防护", "FastAPI"], en: ["Tool calling", "Agent evaluation", "Prompt-injection defence", "FastAPI"] },
+    problem: {
+      zh: "店主不会写 SQL；让模型直接连库又怕它算错口径、改坏数据，或被商品描述里藏的指令带偏。",
+      en: "Shop owners can't write SQL; letting a model touch the database risks wrong definitions, damaged data, or being steered by instructions hidden in product text."
+    },
+    method: {
+      zh: "数据库只读打开，SQL 过守卫和授权回调；补货、退款只写到另一个草稿库，人工批准也只改草稿状态；工具结果里的可疑指令会被标注成数据；回答末尾的“依据”由系统按实际调用生成。",
+      en: "The database opens read-only and SQL passes a guard plus an authorizer; restocks and refunds go to a separate drafts store, and approval only changes draft status; suspicious instructions in tool results are flagged as data; the evidence list under each answer is generated from the actual calls."
+    },
+    result: {
+      zh: "59 道评测题，标准答案由独立 SQL 算出：DeepSeek 首轮 51/59，调整提示词后 58/59，业务库前后哈希不变；125 项测试，CI 覆盖 Linux 和 Windows；附 Web 界面和实录动图。",
+      en: "59 eval questions with gold answers from independent SQL: DeepSeek scored 51/59, then 58/59 after prompt fixes, with the business database hash unchanged; 125 tests, CI on Linux and Windows; web UI with a recorded demo."
+    },
+    limit: {
+      zh: "58/59 是在同一题集上调过提示词的开发集成绩；数据是合成的；Web 没有登录，只适合本机使用。",
+      en: "58/59 is a dev-set score, since the prompt was tuned on the same questions; the data is synthetic; the web UI has no login and is for local use only."
+    }
+  },
+  {
     id: "llm-user-simulation-agent",
     name: { zh: "LLM 用户模拟与独立评测", en: "LLM User Simulation + Independent Evaluation" },
     type: "research", status: "research", workflow: false,
@@ -385,7 +412,7 @@ window.PATH = [
 ];
 
 // 有真实截图的项目（node tools/shots.mjs 重新抓取）
-window.SHOTS = ["huawei-ai-exam-notes", "database-learning-lab", "leetcode-hot100-visual-guide", "openchamber-application-hud"];
+window.SHOTS = ["huawei-ai-exam-notes", "database-learning-lab", "leetcode-hot100-visual-guide", "openchamber-application-hud", "order-ops-agent"];
 
 // 首屏流水线下面的四个计数
 window.RUN_STATS = [
