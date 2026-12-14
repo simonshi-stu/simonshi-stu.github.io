@@ -316,6 +316,22 @@ window.PROJECTS = [
     skills: { zh: ["多模型协作", "扩展开发"], en: ["Multi-model collaboration", "Extension development"] }
   },
   {
+    id: "causal-inference-playbook",
+    name: { zh: "因果推断实战手册", en: "Causal Inference Playbook" },
+    type: "data", status: "live", workflow: false,
+    demo: "https://simonshi-stu.github.io/causal-inference-playbook/",
+    repo: "https://github.com/simonshi-stu/causal-inference-playbook",
+    one: {
+      zh: "用双重差分、倾向得分匹配、断点回归回答三个没法做随机实验的业务问题，每个估计都和真实答案对账。",
+      en: "Difference-in-differences, propensity score matching and regression discontinuity on three business questions that cannot be A/B tested, each estimate checked against a known answer."
+    },
+    skills: { zh: ["双重差分 DiD", "倾向得分匹配 PSM", "断点回归 RDD", "statsmodels"], en: ["Difference-in-differences", "Propensity score matching", "Regression discontinuity", "statsmodels"] },
+    problem: { zh: "直接比报表数字，会把效果高估 2 到 7 倍。", en: "Comparing raw report numbers overstates the effect by 2x to 7x." },
+    method: { zh: "模拟数据里埋好真实效应和常见的坑，再把同一套代码搬到三份经典公开数据上复核。", en: "Simulated data carries a known effect and common traps; the same code is then rerun on three classic public datasets." },
+    result: { zh: "三个估计的 95% 区间都覆盖真值；公开数据上与 Card-Krueger 论文和 rdrobust 的结果一致。", en: "All three 95% intervals cover the true effect; on public data the results match the Card-Krueger paper and rdrobust." },
+    limit: { zh: "业务数据是模拟的；匹配的标准误用了简化算法，交错上线的 DiD 没有覆盖。", en: "The business data is simulated; matching uses a simplified standard error, and staggered-rollout DiD is not covered." }
+  },
+  {
     id: "university-retention",
     name: { zh: "UIUC 课程数据看板", en: "UIUC Course Data Dashboard" },
     type: "data", status: "done", workflow: false,
@@ -412,7 +428,7 @@ window.PATH = [
 ];
 
 // 有真实截图的项目（node tools/shots.mjs 重新抓取）
-window.SHOTS = ["huawei-ai-exam-notes", "database-learning-lab", "leetcode-hot100-visual-guide", "openchamber-application-hud", "order-ops-agent"];
+window.SHOTS = ["huawei-ai-exam-notes", "database-learning-lab", "leetcode-hot100-visual-guide", "openchamber-application-hud", "order-ops-agent", "causal-inference-playbook"];
 
 // 首屏流水线下面的四个计数
 window.RUN_STATS = [
