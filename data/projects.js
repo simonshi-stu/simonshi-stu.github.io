@@ -106,13 +106,13 @@ window.PROJECTS = [
     demo: "https://simonshi-stu.github.io/database-learning-lab/",
     repo: "https://github.com/simonshi-stu/database-learning-lab",
     one: {
-      zh: "45 关交互课程，从零学 SQL、事务、并发和索引。",
-      en: "A 45-level interactive course on SQL, transactions, concurrency and indexes."
+      zh: "45 关交互课程，从零学 SQL、事务、并发和索引，前 15 关可以直接在浏览器里做。",
+      en: "A 45-level interactive course on SQL, transactions, concurrency and indexes; the first 15 levels run in the browser."
     },
     skills: { zh: ["SQL", "事务与并发", "PostgreSQL"], en: ["SQL", "Transactions and concurrency", "PostgreSQL"] },
     problem: { zh: "数据库教程多讲语法，少有能动手验证的实验。", en: "Most database tutorials teach syntax and offer few experiments you can run." },
     method: { zh: "每关配真实 PostgreSQL 实验，用销售库存和酒店预订做实战。", en: "Each level has a real PostgreSQL experiment, with sales-inventory and hotel-booking case studies." },
-    result: { zh: "45 关，另有 C++ 数据库内核选修。", en: "45 levels, plus an optional C++ database-internals track." },
+    result: { zh: "45 关（15 关在线可做），另有 C++ 数据库内核选修。", en: "45 levels (15 playable online), plus an optional C++ database-internals track." },
     limit: { zh: "面向入门，不覆盖分布式数据库。", en: "Aimed at beginners; distributed databases are out of scope." }
   },
   {
@@ -122,13 +122,13 @@ window.PROJECTS = [
     demo: "https://simonshi-stu.github.io/leetcode-hot100-visual-guide/",
     repo: "https://github.com/simonshi-stu/leetcode-hot100-visual-guide",
     one: {
-      zh: "88 道 LeetCode Hot 100 的中文可视化题解，可以一步一步播放。",
-      en: "Step-through visual walkthroughs for 88 LeetCode Hot 100 problems, in Chinese."
+      zh: "LeetCode Hot 100 全部 100 道的中文可视化题解，可以一步一步播放，每题附我自己的通过代码。",
+      en: "Step-through visual walkthroughs for all 100 LeetCode Hot 100 problems, in Chinese, each with my own accepted code."
     },
     skills: { zh: ["算法", "React / TypeScript", "交互图解"], en: ["Algorithms", "React / TypeScript", "Interactive diagrams"] },
     problem: { zh: "文字题解看得懂，自己写不出来。", en: "Written solutions make sense until you try to write one yourself." },
-    method: { zh: "每题画出每一步的状态，支持上一步、下一步、播放和调速。", en: "Every problem shows its state at each step, with back, forward, play and speed controls." },
-    result: { zh: "88 题、18 类图示、866 个状态帧。", en: "88 problems, 18 diagram types, 866 state frames." },
+    method: { zh: "每题画出每一步的状态，支持上一步、下一步、播放和调速；附上我的提交和对这份代码的复杂度分析。", en: "Every problem shows its state at each step, with back, forward, play and speed controls, plus my own submission and a complexity analysis of that code." },
+    result: { zh: "100 题全覆盖；两套代码共 200 次运行，公开示例 500/500 通过。", en: "All 100 problems; 200 code runs, 500/500 public examples pass." },
     limit: { zh: "只有 Python3 代码。", en: "Python 3 solutions only." }
   },
   {
@@ -156,9 +156,9 @@ window.PROJECTS = [
     },
     skills: { zh: ["时间切分", "评测泄漏", "消融实验"], en: ["Time-based splits", "Evaluation leakage", "Ablations"] },
     problem: { zh: "模拟结果很容易偷看到未来的数据，或者自己给自己打分。", en: "Simulations easily peek at future data, or end up grading themselves." },
-    method: { zh: "只读切点之前的历史；生成和评测拆成两个独立仓库。", en: "Only history before the cutoff is readable; generation and evaluation live in two separate repos." },
+    method: { zh: "只读切点之前的历史；生成和评测是两个独立模块，评测在 evaluation/ 子目录。", en: "Only history before the cutoff is readable; generation and evaluation are separate modules, with evaluation under evaluation/." },
     result: { zh: "Amazon 乐器数据上完成了按时间切点的基线重建。", en: "A time-cutoff baseline rebuilt on Amazon Musical Instruments data." },
-    limit: { zh: "本地模型训练和完整评测还在进行，不声称已完成。", en: "Local model training and full evaluation are still under way." }
+    limit: { zh: "本地模型训练和完整评测还在进行；生成到评测的管线还没接通。", en: "Local model training and full evaluation are still under way; generation is not yet wired into evaluation." }
   },
   {
     id: "openchamber-application-hud",
@@ -173,8 +173,23 @@ window.PROJECTS = [
     skills: { zh: ["本地服务", "队列与状态机", "扩展开发"], en: ["Local services", "Queues and state machines", "Extension development"] },
     problem: { zh: "代理在后台跑，人不知道它排到哪了，也插不上话。", en: "Agents run in the background; you cannot see the queue or step in." },
     method: { zh: "独立面板显示进度，支持开始、暂停、恢复和调整优先级。", en: "A standalone panel shows progress and supports start, pause, resume and reprioritise." },
-    result: { zh: "面板和会话桥接可用。", en: "The panel and the session bridge work." },
+    result: { zh: "v0.6.0 已发布：批量分发、多会话总览、本地投递台账，CI 通过。", en: "v0.6.0 released: batch dispatch, multi-session overview and a local application ledger; CI passing." },
     limit: { zh: "不代登录、不代点最终提交；真实网站上的完整流程未验证。", en: "No logging in or final submission on your behalf; end-to-end use on real sites is unverified." }
+  },
+  {
+    id: "agent-evolution",
+    name: { zh: "Agent 演进：从 ELIZA 到记忆反思", en: "Agent Evolution: ELIZA to Memory and Reflection" },
+    type: "ai", status: "done", workflow: false,
+    repo: "https://github.com/simonshi-stu/agent-evolution",
+    one: {
+      zh: "同一个仓库里看对话程序怎么一步步变成 Agent：规则 ELIZA → ReAct 旅行助手 → 带记忆和反思的 Agent。",
+      en: "One repo showing how a chat program becomes an agent: rule-based ELIZA → ReAct travel assistant → an agent with memory and reflection."
+    },
+    skills: { zh: ["ReAct", "工具调用", "记忆与反思"], en: ["ReAct", "Tool calling", "Memory and reflection"] },
+    problem: { zh: "Agent 的概念很多，很难看清每一步到底多了什么能力。", en: "Agent concepts pile up; it is hard to see what each step actually adds." },
+    method: { zh: "三个阶段放在一起，每个阶段写清楚新增的能力和做不到的事；用假的模型客户端离线测试。", en: "Three stages side by side, each stating what it adds and what it still can't do; tested offline with a fake model client." },
+    result: { zh: "32 项离线测试，CI 覆盖 Linux 和 Windows。", en: "32 offline tests; CI on Linux and Windows." },
+    limit: { zh: "第 2、3 阶段需要模型和搜索接口的 Key，测试里只用假客户端。", en: "Stages 2 and 3 need model and search API keys; the tests use a fake client only." }
   },
   {
     id: "commerce-ledger",
